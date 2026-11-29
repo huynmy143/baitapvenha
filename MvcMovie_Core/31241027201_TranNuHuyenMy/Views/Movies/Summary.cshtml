@@ -1,0 +1,15 @@
+
+@model _31241027201_TranNuHuyenMy.Models.HoaDon
+
+<div class="navbar-text ms-3">
+    <b>Giỏ hàng của bạn:</b>
+
+    @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sản phẩm,
+    @Model.TongTien.ToString("N0") VNĐ
+
+    <a class="btn btn-outline-primary btn-sm ms-2"
+       asp-controller="Movies"
+       asp-action="Checkout">
+        Checkout
+    </a>
+</div>

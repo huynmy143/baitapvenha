@@ -1,0 +1,104 @@
+@model IEnumerable<_31241027201_TranNuHuyenMy.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh mục phim";
+}
+
+<div class="movie-page">
+    <section class="movie-heading">
+        <div class="hero-eyebrow">CINESHOP · BỘ SƯU TẬP PHIM</div>
+        <h1>Chọn một bộ phim <span>đáng nhớ</span></h1>
+        <p>
+            Khám phá các tựa phim theo thể loại, xem thông tin và giá bán,
+            rồi chọn phim yêu thích để thêm vào giỏ hàng.
+        </p>
+    </section>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h2 class="section-heading mb-0">Danh mục phim</h2>
+
+        <a asp-action="Create" class="btn btn-add-movie">
+            + Thêm phim mới
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4 movie-grid">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <article class="card movie-card h-100">
+                        @if (!string.IsNullOrEmpty(item.PicturePath))
+                        {
+                            <img src="@Url.Content(item.PicturePath)"
+                                 class="movie-poster"
+                                 alt="Poster phim @item.Title"
+                                 loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="movie-poster poster-placeholder">
+                                <span>Chưa có poster</span>
+                            </div>
+                        }
+
+                        <div class="movie-info d-flex flex-column flex-grow-1">
+                            <h3 class="movie-title">@item.Title</h3>
+
+                            @if (item.GenreObj != null)
+                            {
+                                <div>
+                                    <span class="movie-genre">@item.GenreObj.Name</span>
+                                </div>
+                            }
+
+                            <div class="movie-rating">
+                                ★ @item.Rated/5
+                            </div>
+
+                            <p class="movie-summary">@item.Summary</p>
+
+                            <div class="movie-date">
+                                Ngày phát hành:
+                                @item.ReleaseDate.ToString("dd/MM/yyyy")
+                            </div>
+
+                            <div class="movie-price">
+                                @item.Price.ToString("N0") VNĐ
+                            </div>
+
+                            <div class="movie-actions mt-auto d-flex gap-2 flex-wrap">
+                                <a class="btn btn-buy flex-grow-1"
+                                   asp-controller="Movies"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.ID">
+                                    Thêm vào giỏ
+                                </a>
+
+                                <a class="btn btn-outline-secondary btn-edit"
+                                   asp-action="Details"
+                                   asp-route-id="@item.ID">
+                                    Chi tiết
+                                </a>
+
+                                <a class="btn btn-outline-secondary btn-edit"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.ID">
+                                    Sửa
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-movies">
+            <h4>Danh mục đang được cập nhật</h4>
+            <p>Vui lòng quay lại sau để khám phá các phim mới.</p>
+        </div>
+    }
+</div>

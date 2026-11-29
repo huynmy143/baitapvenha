@@ -1,0 +1,68 @@
+
+@model _31241027201_TranNuHuyenMy.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2>Giỏ hàng của bạn</h2>
+
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+    <p>Giỏ hàng hiện đang trống.</p>
+}
+else
+{
+    <table class="table" id="cartTable">
+        <thead>
+            <tr>
+                <th>Số lượng</th>
+                <th>Sản phẩm</th>
+                <th class="text-end">Giá</th>
+                <th class="text-end">Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.ChiTietHoaDons)
+            {
+                <tr>
+                    <td class="text-center">@item.SoLuong</td>
+                    <td>@item.MovieObj.Title</td>
+                    <td class="text-end">@item.MovieObj.Price.ToString("N0")</td>
+                    <td class="text-end">
+                        @((item.SoLuong * item.MovieObj.Price).ToString("N0"))
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-warning"
+                           asp-action="RemoveFromCart"
+                           asp-route-maMovies="@item.MaMovie">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end"><strong>Tổng tiền:</strong></td>
+                <td class="text-end">
+                    <strong>@Model.TongTien.ToString("N0") VNĐ</strong>
+                </td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+<div class="text-center mt-3">
+    <a class="btn btn-primary" asp-action="Index">
+        Tiếp tục mua hàng
+    </a>
+
+    <a class="btn btn-success" asp-action="Checkout">
+        Thanh toán
+    </a>
+</div>

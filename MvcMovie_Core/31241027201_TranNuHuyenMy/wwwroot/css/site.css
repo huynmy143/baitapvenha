@@ -1,0 +1,431 @@
+:root {
+    --cine-heading: #182232;
+    --cine-text: #344054;
+    --cine-muted: #667587;
+    --cine-border: #e2e8f0;
+    --cine-surface: #ffffff;
+    --cine-surface-secondary: #f5f7fb;
+    --cine-primary: #edbd56;
+    --cine-primary-hover: #ffd477;
+    --cine-primary-soft: #fff4dc;
+    --cine-shadow: 0 10px 30px rgba(21, 31, 47, 0.06);
+}
+
+/* ===== Thiết lập chung ===== */
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    color: var(--cine-text);
+    background-color: #f7f8fb;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus {
+    outline: 2px solid var(--cine-primary);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.site-content {
+    padding-top: 30px;
+}
+
+main {
+    min-height: 70vh;
+}
+
+/* ===== Thanh điều hướng ===== */
+
+.cinema-navbar {
+    padding: 13px 0;
+    color: #f4f6fa;
+    background-color: #151e2c;
+    box-shadow: 0 3px 14px rgba(16, 24, 40, 0.15);
+}
+
+.cinema-brand {
+    color: #f1c56b !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.cinema-brand span {
+    color: #ffffff;
+}
+
+/* Áp dụng cho menu chính và các liên kết từ _LoginPartial */
+.cinema-navbar .navbar-nav .nav-link,
+.cinema-navbar .navbar-text,
+.cinema-navbar .navbar-text a,
+.cinema-navbar .nav-item > a,
+.cinema-navbar .nav-item > button {
+    color: #f4f6fa !important;
+    font-weight: 600;
+}
+
+.cinema-navbar .navbar-nav .nav-link {
+    margin: 0 8px;
+    padding: 8px 6px;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.cinema-navbar .navbar-nav .nav-link:hover,
+.cinema-navbar .navbar-nav .nav-link:focus,
+.cinema-navbar .navbar-text a:hover,
+.cinema-navbar .nav-item > a:hover,
+.cinema-navbar .nav-item > button:hover {
+    color: #ffd477 !important;
+}
+
+/* Văn bản giỏ hàng nếu được đặt trực tiếp trong thanh menu */
+.cinema-navbar .collapse > a:not(.btn),
+.cinema-navbar .collapse > span,
+.cinema-navbar .collapse > div:not(.dropdown-menu),
+.cinema-navbar .collapse > p {
+    color: #f4f6fa;
+}
+
+.cinema-navbar .collapse > a:not(.btn):hover {
+    color: #ffd477;
+}
+
+/* Nút giỏ hàng / Checkout */
+.cinema-navbar .btn,
+.cinema-navbar a.btn {
+    padding: 7px 13px;
+    color: #172338 !important;
+    background-color: #f1c56b;
+    border: 1px solid #f1c56b;
+    border-radius: 7px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cinema-navbar .btn:hover,
+.cinema-navbar a.btn:hover {
+    color: #172338 !important;
+    background-color: #ffd477;
+    border-color: #ffd477;
+}
+
+.cinema-navbar .navbar-toggler {
+    border-color: #aab3c0;
+}
+
+.cinema-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ===== Banner đầu trang ===== */
+
+.movie-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+.movie-heading {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+    padding: 56px 54px;
+    color: #ffffff;
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            circle at 85% 12%,
+            rgba(237, 189, 86, 0.28),
+            transparent 29%
+        ),
+        linear-gradient(115deg, #172338, #283f59);
+    box-shadow: 0 18px 40px rgba(26, 39, 62, 0.15);
+}
+
+.movie-heading::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -150px;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-eyebrow {
+    margin-bottom: 16px;
+    color: #f1c975;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.movie-heading h1 {
+    max-width: 610px;
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+}
+
+.movie-heading h1 span {
+    color: var(--cine-primary);
+}
+
+.movie-heading p {
+    max-width: 590px;
+    margin: 0;
+    color: #e1e7ef;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* ===== Tiêu đề danh mục ===== */
+
+.section-heading {
+    margin: 0;
+    color: var(--cine-heading);
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.btn-add-movie {
+    padding: 10px 17px;
+    color: #ffffff;
+    background-color: #263a56;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.btn-add-movie:hover {
+    color: #ffffff;
+    background-color: #1a2c45;
+}
+
+/* ===== Thẻ phim ===== */
+
+.movie-card {
+    overflow: hidden;
+    background-color: var(--cine-surface);
+    border: 1px solid var(--cine-border);
+    border-radius: 16px;
+    box-shadow: var(--cine-shadow);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(22, 36, 57, 0.13);
+}
+
+.movie-poster {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    background-color: var(--cine-surface-secondary);
+}
+
+.poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cine-muted);
+}
+
+.movie-info {
+    padding: 22px;
+}
+
+.movie-title {
+    margin-bottom: 10px;
+    color: var(--cine-heading);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.movie-genre {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    color: #755016;
+    background-color: var(--cine-primary-soft);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.movie-rating {
+    margin-bottom: 9px;
+    color: #aa7620;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.movie-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 12px;
+    color: var(--cine-text);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.movie-date {
+    margin-bottom: 8px;
+    color: var(--cine-muted);
+    font-size: 13px;
+}
+
+.movie-price {
+    margin-top: auto;
+    margin-bottom: 16px;
+    padding-top: 10px;
+    color: #795312;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.movie-actions .btn {
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.btn-buy {
+    padding: 9px 15px;
+    color: #192437;
+    background-color: var(--cine-primary);
+    border-color: var(--cine-primary);
+}
+
+.btn-buy:hover {
+    color: #192437;
+    background-color: var(--cine-primary-hover);
+    border-color: var(--cine-primary-hover);
+}
+
+.btn-edit {
+    padding: 9px 12px;
+    color: var(--cine-text);
+    border-color: var(--cine-border);
+    font-size: 13px;
+}
+
+.btn-edit:hover {
+    color: var(--cine-heading);
+    background-color: var(--cine-surface-secondary);
+    border-color: var(--cine-primary);
+}
+
+/* ===== Khi chưa có phim ===== */
+
+.empty-movies {
+    padding: 55px 20px;
+    text-align: center;
+    background-color: var(--cine-surface);
+    border: 1px solid var(--cine-border);
+    border-radius: 16px;
+    box-shadow: var(--cine-shadow);
+}
+
+.empty-movies h4 {
+    color: var(--cine-heading);
+    font-weight: 800;
+}
+
+.empty-movies p {
+    margin-bottom: 0;
+    color: var(--cine-muted);
+}
+
+/* ===== Chân trang ===== */
+
+.cinema-footer {
+    margin-top: 64px;
+    padding: 26px 0;
+    color: #d0d7e1;
+    background-color: #151e2c;
+    text-align: center;
+}
+
+.cinema-footer strong {
+    color: var(--cine-primary);
+}
+
+/* ===== Điện thoại ===== */
+
+@media (max-width: 576px) {
+    .site-content {
+        padding-top: 16px;
+    }
+
+    .cinema-navbar .navbar-nav .nav-link {
+        margin: 0;
+        padding: 10px 4px;
+    }
+
+    .movie-heading {
+        margin-bottom: 28px;
+        padding: 34px 24px;
+        border-radius: 15px;
+    }
+
+    .movie-heading p {
+        font-size: 14px;
+    }
+
+    .movie-poster {
+        height: 350px;
+    }
+
+    .movie-info {
+        padding: 18px;
+    }
+
+    .btn-add-movie {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-card,
+    .btn-buy {
+        transition: none;
+    }
+}
