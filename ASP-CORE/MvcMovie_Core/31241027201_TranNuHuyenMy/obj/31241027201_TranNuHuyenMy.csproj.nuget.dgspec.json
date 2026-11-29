@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj": {}
+    "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj": {
+    "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+        "projectUniqueName": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
         "projectName": "31241027201_TranNuHuyenMy",
-        "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+        "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
         "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\obj\\",
+        "outputPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config"

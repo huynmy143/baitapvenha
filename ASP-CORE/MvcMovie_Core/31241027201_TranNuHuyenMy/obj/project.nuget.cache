@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "9E5s6MqnzmQ=",
+  "dgSpecHash": "WlutFcsHheY=",
   "success": true,
-  "projectFilePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+  "projectFilePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ADMIN\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\ADMIN\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",
@@ -142,9 +142,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "Package 'NuGet.Packaging' 6.12.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+      "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+      "filePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
       "libraryId": "NuGet.Packaging",
       "targetGraphs": [
         "net10.0"
@@ -154,9 +154,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "Package 'NuGet.Protocol' 6.12.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+      "projectPath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
+      "filePath": "C:\\Users\\ADMIN\\Desktop\\ƠTUF\\baitapvenha\\ASP-CORE\\MvcMovie_Core\\31241027201_TranNuHuyenMy\\31241027201_TranNuHuyenMy.csproj",
       "libraryId": "NuGet.Protocol",
       "targetGraphs": [
         "net10.0"
