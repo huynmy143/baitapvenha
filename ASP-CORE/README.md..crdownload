@@ -1,0 +1,126 @@
+# CineShop - Website cửa hàng phim
+
+CineShop là bài thực hành phát triển ứng dụng thương mại điện tử bằng ASP.NET Core MVC. Website giới thiệu phim theo thể loại, cho phép quản lý thông tin phim, thêm phim vào giỏ hàng và gửi đơn đặt hàng. Dữ liệu được lưu bằng SQL Server; phiên bản demo được triển khai trên Somee.
+
+- **Sinh viên:** Trần Nữ Huyền My
+- **MSSV:** 31241027201
+- **Website:** [huyenmy-mvc.somee.com](http://huyenmy-mvc.somee.com)
+- **Báo cáo:** [BaiTap_CaNhan_ASP_CORE_LMS.docx](Report/BaiTap_CaNhan_ASP_CORE_LMS.docx)
+
+> Website phục vụ mục đích học tập. Không nhập thông tin thanh toán thật hoặc dữ liệu cá nhân của người khác.
+
+## Công nghệ
+
+| Thành phần | Công nghệ |
+| --- | --- |
+| Backend và giao diện | ASP.NET Core MVC, Razor Views, .NET 10 |
+| Lưu trữ dữ liệu | SQL Server, Entity Framework Core và Migrations |
+| Đăng ký, đăng nhập | ASP.NET Core Identity |
+| Giao diện | HTML, CSS, Bootstrap, JavaScript |
+| Giỏ hàng | ASP.NET Core Session |
+| Triển khai | IIS trên hosting Somee |
+
+## Chức năng
+
+- Hiển thị danh mục phim với poster, tóm tắt, thể loại, xếp hạng và giá.
+- Thêm, xem, sửa, xóa phim và thể loại; tải ảnh poster cho phim.
+- Thêm phim vào giỏ hàng, xem số lượng, đơn giá và tổng tiền.
+- Nhập thông tin giao hàng tại Checkout; lưu hóa đơn và chi tiết hóa đơn vào SQL Server.
+- Hiển thị trang xác nhận sau khi đặt hàng. Tính năng gửi email cần Gmail App Password và phụ thuộc việc hosting cho phép kết nối SMTP.
+- Giao diện CineShop có bố cục đáp ứng cơ bản trên máy tính và điện thoại.
+
+## Cấu trúc thư mục
+
+```text
+ASP-CORE/
+├── README.md
+├── SourceCode/
+│   ├── Controllers/
+│   ├── Data/
+│   ├── Models/
+│   ├── Validation/
+│   ├── Views/
+│   ├── wwwroot/
+│   ├── appsettings.example.json
+│   └── 31241027201_TranNuHuyenMy.csproj
+└── Report/
+    ├── BaiTap_CaNhan_ASP_CORE_LMS.docx
+    └── images/                 # Nếu lưu ảnh minh chứng riêng
+```
+
+`Controllers` xử lý các yêu cầu của website; `Models` chứa phim, thể loại, giỏ hàng và đơn hàng; `Data` chứa `ApplicationDbContext` và migrations; `Views` là các trang Razor; `wwwroot` chứa CSS, JavaScript và ảnh tĩnh. Thư mục và tên tệp thực tế trong `SourceCode` có thể khác đôi chút tùy phiên bản dự án.
+
+## Yêu cầu để chạy trên máy cá nhân
+
+- .NET SDK **10.0.x**.
+- SQL Server có thể truy cập từ máy đang chạy ứng dụng; có thể dùng cơ sở dữ liệu trên Somee.
+- VS Code với C# Dev Kit hoặc một IDE hỗ trợ .NET.
+- Tài khoản SQL Server có quyền tạo và cập nhật bảng nếu cần chạy migrations.
+
+Kiểm tra SDK:
+
+```bash
+dotnet --version
+```
+
+## Cấu hình cơ sở dữ liệu và email
+
+Trong `SourceCode`, tạo `appsettings.Development.json` trên máy cá nhân dựa theo `appsettings.example.json`. Điền thông tin kết nối SQL Server của **chính mình**:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=YOUR_DATABASE;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True"
+  },
+  "Email": {
+    "Address": "your-email@gmail.com",
+    "AppPassword": "YOUR_GMAIL_APP_PASSWORD"
+  }
+}
+```
+
+Nếu chưa dùng tính năng gửi email, có thể để giá trị mẫu cho `Email`; khi đó việc gửi thư sẽ không hoạt động. Các tên khóa cấu hình phải khớp với mã nguồn. **Không đưa file cấu hình chứa mật khẩu thật lên GitHub**, kể cả trong thư mục `Report` hoặc `publish`. Khi triển khai trên Somee, cấu hình thật chỉ đặt trên môi trường hosting của mình.
+
+## Chạy dự án
+
+Mở terminal tại `ASP-CORE/SourceCode` rồi thực hiện:
+
+```bash
+dotnet restore
+dotnet build
+dotnet ef database update
+dotnet run
+```
+
+Mở địa chỉ `http://localhost:<port>` hoặc `https://localhost:<port>` được in tại dòng `Now listening on`. Nếu máy chưa có công cụ EF CLI, cài phiên bản tương thích với .NET 10:
+
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.*
+```
+
+Nếu tool đã được cài trước đó, dùng `dotnet tool update --global dotnet-ef --version 10.0.*`. Để chạy profile HTTPS khi dự án có cấu hình profile này:
+
+```bash
+dotnet run --launch-profile https
+```
+
+## Kiểm tra nhanh
+
+1. Vào `/Genres` để xem và tạo thể loại.
+2. Vào `/Movies` để xem phim, thêm phim và kiểm tra poster.
+3. Thêm phim vào giỏ hàng, kiểm tra số lượng, đơn giá và tổng tiền.
+4. Thực hiện Checkout bằng **dữ liệu thử**, kiểm tra trang xác nhận và các bảng đơn hàng trong SQL Server.
+
+## Xuất bản
+
+Tại thư mục `SourceCode`, chạy:
+
+```bash
+dotnet publish -c Release -o ./publish
+```
+
+Nén **các tệp bên trong** thư mục `publish` thành ZIP để `web.config` nằm ở gốc ZIP, rồi tải lên thư mục website trên Somee. Bản publish có thể chứa mật khẩu trong file cấu hình: không đưa thư mục này lên GitHub và không chia sẻ công khai. Nếu vượt giới hạn dung lượng hosting Windows, chỉ giữ các runtime cần thiết cho Windows.
+
+## Báo cáo và nộp bài
+
+Báo cáo Word nằm trong `Report/`, gồm quá trình thực hiện và ảnh chụp kết quả thực tế. Khi nộp LMS, cung cấp file Word, URL repository công khai và URL website triển khai theo yêu cầu lớp học phần.
